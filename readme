@@ -93,7 +93,7 @@ To reduce manual monitoring effort, improve incident response time, and bring AI
 
 This project simulates a mini enterprise AIOps platform similar to Datadog, Dynatrace, and Splunk.
 
-3. Architecture Diagram
+Architecture Diagram
 
 Use markdown:
 
@@ -115,7 +115,7 @@ Root Cause Analysis
        ↓
 Email Alerts + Auto Remediation
 
-4. Features
+Features
 ## Features
 
 - Real-time Kubernetes pod monitoring
@@ -146,7 +146,7 @@ Email Alerts + Auto Remediation
 | Embeddings | sentence-transformers |
 | Backend | Python |
 
-6. Folder Structure
+Folder Structure
 
 AI_support/
 │
@@ -160,7 +160,7 @@ AI_support/
 ├── logs/
 └── requirements.txt
 
-7. Prerequisites
+Prerequisites
 ## Prerequisites
 
 Install the following before starting:
@@ -172,7 +172,7 @@ Install the following before starting:
 - Helm
 - Ollama
 
-8. Install Minikube
+Install Minikube
 ## Step 1 — Start Kubernetes Cluster
 
 ```bash
@@ -185,7 +185,7 @@ Verify:
 kubectl get nodes
 ```
 
-9. Enable Metrics Server
+Enable Metrics Server
 ## Step 2 — Enable Metrics Server
 
 ```bash
@@ -197,7 +197,7 @@ Verify:
 ```bash
 kubectl top pods
 ```
-10. Install Helm
+Install Helm
 ## Step 3 — Install Helm
 
 Verify:
@@ -205,7 +205,7 @@ Verify:
 ```bash
 helm version
 ```
-11. Install Prometheus + Grafana
+Install Prometheus + Grafana
 ## Step 4 — Install Prometheus & Grafana
 
 Add repository:
@@ -223,7 +223,7 @@ Install stack:
 ```bash
 helm install monitoring prometheus-community/kube-prometheus-stack
 ```
-12. Access Grafana
+Access Grafana
 ## Step 5 — Access Grafana
 
 Port forward:
@@ -243,7 +243,7 @@ Get password:
 ```bash
 kubectl get secret monitoring-grafana -o jsonpath="{.data.admin-password}" | base64 --decode
 ```
-13. Install Loki
+Install Loki
 ## Step 6 — Install Loki
 
 Add repo:
@@ -261,7 +261,7 @@ Install Loki:
 ```bash
 helm install loki grafana/loki-stack
 ```
-14. Install Ollama
+Install Ollama
 ## Step 7 — Install Ollama
 
 Install Ollama application.
@@ -277,7 +277,7 @@ Verify:
 ```bash
 ollama list
 ```
-15. Install Python Dependencies
+Install Python Dependencies
 ## Step 8 — Install Python Dependencies
 
 Create virtual environment:
@@ -305,7 +305,7 @@ Install packages:
 ```bash
 pip install chromadb sentence-transformers langchain ollama requests kubernetes
 ```
-16. Start Services
+Start Services
 ## Step 9 — Start Required Services
 
 Start Ollama:
@@ -323,7 +323,7 @@ kubectl port-forward svc/monitoring-grafana 3000:80
 Start Prometheus:
 
 ```
-17. Run AI Monitor
+Run AI Monitor
 ## Step 10 — Run AI Monitor
 
 ```bash
@@ -337,7 +337,7 @@ Starting AI AIOps Monitor...
 ```
 
 
-18. Testing & Verification
+Testing & Verification
 ## Step 11 — Verification Tests
 
 ### Test CrashLoopBackOff
@@ -374,26 +374,3 @@ Trigger same issue twice.
 Expected:
 - AI references previous incidents
 ```
-19. Screenshots Section
-## Screenshots
-
-### Grafana Dashboard
-
-![Dashboard](images/Grafana.png)
-
-### Incident Email Alert
-
-
-
-### AI Analysis Output
-
-(Add screenshot)
-
-### incidents.json
-
-(Add screenshot)
-
-21. Author Section
-## Author
-Devipriya Karunagaran
-
