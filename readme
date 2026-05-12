@@ -322,8 +322,6 @@ kubectl port-forward svc/monitoring-grafana 3000:80
 
 Start Prometheus:
 
-```bash
-kubectl port-forward svc/monitoring-kube-prometheus-prometheus 9090
 ```
 17. Run AI Monitor
 ## Step 10 — Run AI Monitor
@@ -337,6 +335,8 @@ Expected:
 ```text
 Starting AI AIOps Monitor...
 ```
+
+
 18. Testing & Verification
 ## Step 11 — Verification Tests
 
@@ -379,11 +379,11 @@ Expected:
 
 ### Grafana Dashboard
 
-(Add screenshot)
+![Dashboard](images/Grafana.png
 
 ### Incident Email Alert
 
-(Add screenshot)
+
 
 ### AI Analysis Output
 
@@ -395,22 +395,5 @@ Expected:
 
 21. Author Section
 ## Author
-
 Devipriya Karunagaran
 
-24. VERY IMPORTANT — Add .gitignore
-
-Create .gitignore
-
-venv/
-__pycache__/
-*.pyc
-chroma_db/
-.cache/
-logs/
-
-Do NOT push:
-
-virtual environment
-vector DB cache
-model cache
